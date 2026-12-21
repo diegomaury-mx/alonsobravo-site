@@ -6,60 +6,240 @@
   <title>Alonso Bravo</title>
   <meta name="description" content="Alonso Bravo, artista y arquitecto. Sitio en construcción.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/ostrich-sans-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/roboto-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/portada-1200.webp" imagesrcset="assets/img/portada-1200.webp 1200w, assets/img/portada-2400.webp 2400w" imagesizes="100vw" type="image/webp">
   <style>
-    :root { color-scheme: light; }
+    /*
+      Sistema visual tomado del portafolio PDF (InDesign, dic 2025):
+      - Títulos: Ostrich Sans Black, mayúsculas con tracking.
+      - Texto: Roboto Mono, gris; énfasis en negro.
+      - Acento: rosa #e8588a (títulos de sección). Línea bajo título #231f20.
+      - Portada: nombre #3a222d, subtítulo #8c1d36.
+      - Folio en cada página: "ALONSO BRAVO / Portfolio" abajo a la izquierda.
+      Sustituciones web: Myriad Pro (subtítulo) -> sans del sistema.
+      Ajuste de legibilidad: el PDF usa Roboto Mono Thin gris; aquí el texto corrido usa peso 400.
+    */
+    @font-face {
+      font-family: "Ostrich Sans";
+      src: url("assets/fonts/ostrich-sans-black.woff2") format("woff2");
+      font-weight: 900;
+      font-display: swap;
+    }
+    /* Ostrich Sans Black no trae acentos; Heavy cubre los glifos que falten. */
+    @font-face {
+      font-family: "Ostrich Sans Heavy";
+      src: url("assets/fonts/ostrich-sans-heavy.woff2") format("woff2");
+      font-weight: 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Roboto Mono";
+      src: url("assets/fonts/roboto-mono-latin-400-normal.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Roboto Mono";
+      src: url("assets/fonts/roboto-mono-latin-700-normal.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --ink: #231f20;
+      --name: #3a222d;
+      --plum: #8c1d36;
+      --pink: #e8588a;
+      --text: #6e6b6c;
+      /* El gris del PDF (#868485) no llega a 4.5:1 en texto chico; se usa el gris de texto. */
+      --muted: #6e6b6c;
+      --font-display: "Ostrich Sans", "Ostrich Sans Heavy", "Arial Narrow", sans-serif;
+      --font-mono: "Roboto Mono", ui-monospace, monospace;
+      --font-sans: "Myriad Pro", "Segoe UI", system-ui, sans-serif;
+      --margin: clamp(1.25rem, 4vw, 2.5rem);
+    }
     * { box-sizing: border-box; margin: 0; }
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-      background: #f4f1ec;
-      color: #1c1b19;
-      font-family: Georgia, "Times New Roman", serif;
-      text-align: center;
-    }
-    main { max-width: 32rem; }
-    h1 {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      color: var(--text);
+      font-family: var(--font-mono);
       font-weight: 400;
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
-      letter-spacing: -0.02em;
-      line-height: 1;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      touch-action: manipulation;
     }
-    .role {
-      margin-top: 1rem;
-      font-size: 1.125rem;
-      font-style: italic;
-      color: #55524c;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
-    .status {
-      margin-top: 2.5rem;
-      font-family: system-ui, sans-serif;
-      font-size: 0.8125rem;
+
+    /* Portada: pintura a sangre, como la página 1 del PDF.
+       La pintura es oscura, así que el nombre va debajo, sobre blanco. */
+    .hero { margin: 0; }
+    .hero img {
+      display: block;
+      /* La obra nunca se recorta: en pantallas muy anchas se limita a la altura y se centra. */
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      /* 80vh deja asomar el nombre en laptops sin recortar la obra. */
+      max-height: 80vh;
+      margin: 0 auto;
+    }
+    /* Pie de obra como en el PDF: Roboto Mono, gris, alineado a la derecha. */
+    .hero figcaption {
+      max-width: 82rem;
+      margin: 0 auto;
+      padding: 0.5rem var(--margin) 0;
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .hero-title {
+      max-width: 82rem;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 3rem) var(--margin) 0;
+    }
+    .hero-title .title { font-size: clamp(3rem, 7vw, 6.5rem); }
+    .hero-title .subtitle { font-size: clamp(1.125rem, 2.2vw, 2rem); }
+
+    main {
+      flex: 1;
+      padding: clamp(2rem, 5vw, 3.5rem) var(--margin) 0;
+      max-width: 82rem;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      color: var(--name);
+      font-size: clamp(2.25rem, 7.2vw, 6.5rem);
+      line-height: 0.92;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #7a766e;
+      text-wrap: balance;
     }
-    a {
+    .title span { display: block; }
+
+    .subtitle {
+      margin-top: 0.15em;
+      font-family: var(--font-sans);
+      color: var(--plum);
+      font-size: clamp(1rem, 2.6vw, 2.25rem);
+      letter-spacing: 0.08em;
+    }
+
+    .section { max-width: 34rem; }
+    .section h2 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      color: var(--pink);
+      font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--ink);
+      text-wrap: balance;
+    }
+    .section p { margin-top: 1rem; }
+    .section strong { color: var(--ink); font-weight: 700; }
+
+    .button {
       display: inline-block;
-      margin-top: 1.25rem;
-      padding: 0.875rem 1.5rem;
-      border: 1px solid #1c1b19;
-      color: #1c1b19;
-      font-family: system-ui, sans-serif;
-      font-size: 0.9375rem;
+      margin-top: 1.5rem;
+      padding: 0.8rem 1.4rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
       text-decoration: none;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    a:hover, a:focus-visible { background: #1c1b19; color: #f4f1ec; }
+    .button:hover, .button:focus-visible {
+      /* Blanco sobre rosa da 3.39:1; sobre --ink da 16.3:1. */
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+    .button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    /* Separador punteado de la página "Experiencia artística". */
+    .rule {
+      margin-top: 1.5rem;
+      width: 12rem;
+      border: 0;
+      border-top: 1px dashed var(--pink);
+    }
+
+    /* Folio que aparece en cada página del PDF. */
+    footer {
+      padding: clamp(1.5rem, 4vw, 2.5rem) var(--margin) var(--margin);
+      max-width: 82rem;
+      width: 100%;
+      margin: 0 auto;
+      line-height: 1.1;
+    }
+    .folio-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      color: var(--muted);
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+    }
+    .folio-sub {
+      font-family: var(--font-sans);
+      color: var(--muted);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+    }
+
   </style>
 </head>
 <body>
+  <header>
+    <figure class="hero">
+      <picture>
+        <source type="image/webp" srcset="assets/img/portada-1200.webp 1200w, assets/img/portada-2400.webp 2400w" sizes="100vw">
+        <img src="assets/img/portada-1200.jpg" srcset="assets/img/portada-1200.jpg 1200w, assets/img/portada-2400.jpg 2400w" sizes="100vw" width="2400" height="1478" fetchpriority="high" alt="La ruta de una promesa, pintura de Alonso Bravo: manos rosas y azules forman un círculo sobre un fondo oscuro, con pequeñas figuras humanas caminando entre ellas.">
+      </picture>
+      <figcaption>“La ruta de una promesa”, 2022</figcaption>
+    </figure>
+    <div class="hero-title">
+      <h1 class="title" translate="no"><span>Alonso</span><span>Bravo</span></h1>
+      <p class="subtitle">Artista y arquitecto</p>
+    </div>
+  </header>
+
   <main>
-    <h1>Alonso Bravo</h1>
-    <p class="role">Artista y arquitecto</p>
-    <p class="status">Sitio en construcción</p>
-    <a href="https://drive.google.com/file/d/1bgpoypSYw6RlZdFfFsN1EvHYJ6TCcS-0/view" target="_blank" rel="noopener">Ver portafolio (PDF)</a>
+    <section class="section" aria-labelledby="estado">
+      <h2 id="estado">Sitio en construcción</h2>
+      <p>Mientras tanto, el portafolio completo está disponible en <strong>PDF</strong>.</p>
+      <a class="button" href="https://drive.google.com/file/d/1bgpoypSYw6RlZdFfFsN1EvHYJ6TCcS-0/view" target="_blank" rel="noopener">Ver portafolio (PDF) <span aria-hidden="true">↗</span><span class="sr-only">(abre en una pestaña nueva)</span></a>
+      <hr class="rule">
+      <p>Contacto: [PENDIENTE: contacto]</p>
+    </section>
   </main>
+
+  <footer>
+    <div class="folio-name" translate="no">ALONSO BRAVO</div>
+    <div class="folio-sub">Portfolio</div>
+  </footer>
 </body>
 </html>
